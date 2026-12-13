@@ -1,19 +1,47 @@
-* warning
+* Living Standard Analysis of Bangladesh
 
-This is just a development branch. It is not guaranteed that the work of this branch will work. Cloning this branch is highly discouraged.
+A machine learning web app that predicts the Human Development Index (HDI) from living-standard indicators collected for Bangladesh.
 
-** what it is
+** Overview
 
-It is an app that approaches the machine learning analysis of Bangladeshi people's living standard.
+- *Task:* regression on the =Human Development Index= column of a cleaned living-standard dataset.
+- *Models compared:* AdaBoost, XGBoost, Decision Tree, Random Forest and Lasso regressors, each on its own selected features.
+- *Model selection:* 5-fold cross-validation picks the best model, which is then reported with MAE (mean absolute error), MSE (mean squared error) and R².
+- *App:* a Flask web app (=app.py=, =templates/index.html=) for single predictions, also packaged with a =Dockerfile= and a GitHub Actions Docker build.
 
-With a view to achieving this goal, a huge dataset was collected beforehand and was eventually made suitable for the analysis.
+** Repository layout
 
-The analysis doesn't focus on only a single ML algorithm. It undertakes 5 ML algorithms that include ensemble and tree type algorithms as well and eventually the dataset was trained with all the algorithms but the best one was selected using the cross validation technique.
+| File                  | Purpose                                                       |
+|-----------------------+---------------------------------------------------------------|
+| =cleaning.py=         | Loads the raw CSV from =csv_files/=, cleans and encodes it.     |
+| =training.py=         | Compares the models and saves the best one as =model.pkl=.      |
+| =app.py=              | Flask app that serves predictions on port 5000.               |
+| =Dockerfile=          | Container image for the app.                                  |
+| =BUILD-INFO.org=      | Build environment and step-by-step build instructions.        |
+| =CHANGELOG.org=       | Version history.                                              |
 
-** build the app
+** Run it
 
-See [[file:BUILD-INFO.org][BUILD-INFO.org]] file for details.
+#+begin_src bash
+pip install -r requirements.txt
+python cleaning.py    # place the dataset in csv_files/ first
+python training.py
+python app.py         # then open http://localhost:5000
+#+end_src
 
-** license
+Or with Docker:
 
-This project is licensed under the MIT license. See [[file:LICENSE.txt][LICENSE.txt]] for details.
+#+begin_src bash
+docker build -t living-standard .
+docker run -p 5000:5000 living-standard
+#+end_src
+
+See [[file:BUILD-INFO.org][BUILD-INFO.org]] for details.
+
+** License
+
+MIT. See [[file:LICENSE.txt][LICENSE.txt]].
+
+** Author
+
+Sarder Junaid Ahmed ([[https://github.com/Junaid-Ahmed-Rupok][@Junaid-Ahmed-Rupok]])

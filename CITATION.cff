@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this project, please cite it.
+title: "Living Standard: benchmarking and uncertainty for Human Development Index prediction in Bangladesh"
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Sarder Junaid
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+repository-code: https://github.com/Junaid-Ahmed-Rupok/Living-standard

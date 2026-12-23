@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living Standard · Bangladesh HDI explorer</title>
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>What moves human development in Bangladesh?</h1>
+    <p>Start from a city's typical values, then change them. The band shows how sure the model can be.</p>
+  </header>
+
+  <noscript><p class="error">This page needs JavaScript. The JSON API at <code>/api/v1/predict</code> works without it.</p></noscript>
+
+  <div class="layout">
+    <form id="form" novalidate>
+      {% if meta.city_presets %}
+      <fieldset class="presets">
+        <legend>Start from a city</legend>
+        {% for city, values in meta.city_presets.items() %}
+        <button type="button" data-preset='{{ values | tojson }}' aria-pressed="false">{{ city }}</button>
+        {% endfor %}
+      </fieldset>
+      {% endif %}
+
+      {% for f in meta.features %}
+      <div class="field">
+        <label for="f{{ loop.index }}">{{ f.name }}</label>
+        {% if f.type == "number" %}
+        <input id="f{{ loop.index }}" type="number" name="{{ f.name }}" value="{{ f.default }}"
+               min="{{ f.bounds[0] }}" max="{{ f.bounds[1] }}" step="any" required>
+        <input type="range" aria-label="{{ f.name }} slider" data-for="f{{ loop.index }}" value="{{ f.default }}"
+               min="{{ f.observed[0] }}" max="{{ f.observed[1] }}" step="{{ f.step }}">
+        {% else %}
+        <select id="f{{ loop.index }}" name="{{ f.name }}">
+          {% for option in f.options %}<option {{ "selected" if option == f.default }}>{{ option }}</option>{% endfor %}
+        </select>
+        {% endif %}
+        <p class="field-error" hidden></p>
+      </div>
+      {% endfor %}
+    </form>
+
+    <section id="result" aria-live="polite">
+      <p class="caption">Predicted Human Development Index</p>
+      <p class="headline"><output id="hdi">–</output> <span id="tier"></span></p>
+      <svg id="scale" viewBox="0 0 600 92" role="img" aria-label="Prediction and interval on the HDI scale">
+        <g class="bands"></g>
+        <rect id="band" y="24" height="22" rx="4"></rect>
+        <line id="marker" y1="20" y2="50"></line>
+      </svg>
+      <p id="interval" class="caption"></p>
+      <div id="dimensions" hidden>
+        <h2>The three parts of HDI</h2>
+        <dl></dl>
+        <p id="weakest" class="caption"></p>
+      </div>
+      <p id="message" class="error" hidden></p>
+    </section>
+  </div>
+
+  <footer>
+    Model: {{ meta.model }}, held-out R² {{ "%.2f"|format(meta.test.r2) }},
+    interval coverage {{ "%.0f"|format(meta.test.coverage * 100) }}%.
+    A modelling demo, not an official statistic. Built by Sarder Junaid Ahmed.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "sklearn": "1.7.2",
+  "sha256": "825583da29aca5ed479318b7544adc923cccc8f60b0b88ab8c67b8b472bbafec",
+  "model": "UNDP formula",
+  "data_sha256": "9235e1c2e071915faa91d08d2c3a86884304eefcdfe7fd0b64d4cfb36c562c0c",
+  "interval": {
+    "alpha": 0.1,
+    "half_width": 0.062139733363067995
+  },
+  "test": {
+    "n": 3000,
+    "r2": 0.47914168240068955,
+    "mae": 0.029699006338212697,
+    "coverage": 0.8986666666666666
+  },
+  "features": [
+    {
+      "name": "Life Expectancy (years)",
+      "type": "number",
+      "bounds": [
+        21,
+        85
+      ],
+      "observed": [
+        68.8,
+        75.2
+      ],
+      "default": 72.1,
+      "step": 0.1
+    },
+    {
+      "name": "Education Index",
+      "type": "number",
+      "bounds": [
+        0.01,
+        1
+      ],
+      "observed": [
+        0.58,
+        0.97
+      ],
+      "default": 0.78,
+      "step": 0.01
+    },
+    {
+      "name": "GDP per Capita (USD)",
+      "type": "number",
+      "bounds": [
+        101,
+        75000
+      ],
+      "observed": [
+        1300.0,
+        5200.0
+      ],
+      "default": 3150,
+      "step": 10
+    }
+  ],
+  "city_presets": {
+    "Barishal": {
+      "Life Expectancy (years)": 70.8,
+      "Education Index": 0.76,
+      "GDP per Capita (USD)": 2590
+    },
+    "Chattogram": {
+      "Life Expectancy (years)": 72.8,
+      "Education Index": 0.77,
+      "GDP per Capita (USD)": 3500
+    },
+    "Dhaka": {
+      "Life Expectancy (years)": 73.6,
+      "Education Index": 0.83,
+      "GDP per Capita (USD)": 3890
+    },
+    "Khulna": {
+      "Life Expectancy (years)": 71.9,
+      "Education Index": 0.75,
+      "GDP per Capita (USD)": 2990
+    },
+    "Mymensingh": {
+      "Life Expectancy (years)": 70.7,
+      "Education Index": 0.76,
+      "GDP per Capita (USD)": 2450
+    },
+    "Rajshahi": {
+      "Life Expectancy (years)": 71.6,
+      "Education Index": 0.76,
+      "GDP per Capita (USD)": 2830
+    },
+    "Rangpur": {
+      "Life Expectancy (years)": 70.5,
+      "Education Index": 0.75,
+      "GDP per Capita (USD)": 2410
+    },
+    "Sylhet": {
+      "Life Expectancy (years)": 72.2,
+      "Education Index": 0.76,
+      "GDP per Capita (USD)": 3180
+    }
+  }
+}

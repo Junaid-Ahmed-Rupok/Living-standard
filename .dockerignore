@@ -1,8 +1,8 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.db
-*.sqlite3
-*.log
-.env
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src
+!models
+**/__pycache__

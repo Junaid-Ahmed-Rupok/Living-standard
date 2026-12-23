@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "living-standard"
+version = "1.0.0"
+description = "Benchmarking, uncertainty quantification and serving for Human Development Index prediction across Bangladesh."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sarder Junaid Ahmed" }]
+keywords = ["human-development-index", "bangladesh", "conformal-prediction", "machine-learning", "flask"]
+dependencies = [
+  "flask>=3.0,<4",
+  "gunicorn>=22",
+  "joblib>=1.4",
+  "numpy>=2.0,<3",
+  "pandas>=2.2,<3",
+  "scikit-learn>=1.6,<1.8",
+]
+
+[project.optional-dependencies]
+train = ["matplotlib>=3.9", "scipy>=1.13", "xgboost>=2.1"]
+
+[dependency-groups]
+dev = ["mypy>=1.11", "pandas-stubs", "pre-commit>=3.8", "pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+living-standard = "living_standard.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Junaid-Ahmed-Rupok/Living-standard"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/living_standard"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PT", "N"]
+ignore = ["N803", "N806", "RUF001", "RUF002"]  # X/y matrix naming; typographic symbols in prose
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["living_standard"]
+mypy_path = "src"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["living_standard"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked --all-extras
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run mypy
+      - run: uv run pytest --cov
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t living-standard .
+      - name: Smoke-test the running container
+        run: |
+          docker run -d --name app -p 5000:5000 --read-only --tmpfs /tmp living-standard
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS localhost:5000/healthz
+          curl -fsS localhost:5000/api/v1/predict -H 'Content-Type: application/json' \
+            -d '{"Life Expectancy (years)": 73, "Education Index": 0.84, "GDP per Capita (USD)": 3900}'
+      - if: failure()
+        run: docker logs app

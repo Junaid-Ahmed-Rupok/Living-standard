@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-label="Living Standard: three dimension indices combine into the Human Development Index, with an uncertainty band">
+<style>
+text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e9f5f0}
+.m{fill:#8fb5a7}
+.f{transform-box:fill-box;transform-origin:left;animation:g 7s ease-in-out infinite alternate}
+.b{animation-duration:9s;animation-delay:-3s}.c{animation-duration:11s;animation-delay:-5s}
+.p{stroke-dasharray:5 9;animation:d 1.4s linear infinite}
+.dot{animation:s 7s ease-in-out infinite alternate}
+@keyframes g{from{transform:scaleX(.8)}to{transform:scaleX(1)}}
+@keyframes d{to{stroke-dashoffset:-14}}
+@keyframes s{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="330" rx="16" fill="#0c2a21"/>
+<text x="56" y="124" font-size="62" font-weight="750" letter-spacing="-2">Living Standard</text>
+<text x="58" y="168" font-size="23" class="m">Human development in Bangladesh:</text>
+<text x="58" y="199" font-size="23" class="m">what a model can know, and what it can't</text>
+<text x="58" y="266" font-size="17" class="m">15,000 records · 9 models compared · the simplest one won</text>
+<g font-size="17">
+<text x="610" y="74">Health</text><rect x="610" y="86" width="200" height="14" rx="7" fill="#1b4537"/><rect class="f" x="610" y="86" width="164" height="14" rx="7" fill="#35c08f"/>
+<text x="610" y="152">Education</text><rect x="610" y="164" width="200" height="14" rx="7" fill="#1b4537"/><rect class="f b" x="610" y="164" width="160" height="14" rx="7" fill="#35c08f"/>
+<text x="610" y="230">Income</text><rect x="610" y="242" width="200" height="14" rx="7" fill="#1b4537"/><rect class="f c" x="610" y="242" width="108" height="14" rx="7" fill="#f2b544"/>
+</g>
+<g fill="none" stroke="#8fb5a7" stroke-width="2.5"><path class="p" d="M822 93C870 93 866 171 912 171"/><path class="p" d="M822 171H912"/><path class="p" d="M822 249C870 249 866 171 912 171"/></g>
+<path d="M930 211C985 211 990 118 1033 118S1081 211 1136 211Z" fill="#35c08f" opacity=".3"/>
+<path d="M930 211C985 211 990 118 1033 118S1081 211 1136 211" fill="none" stroke="#35c08f" stroke-width="3"/>
+<path d="M926 211H1140" stroke="#8fb5a7" stroke-width="2"/>
+<circle class="dot" cx="1033" cy="211" r="9" fill="#e9f5f0"/>
+<text x="1033" y="250" font-size="17" text-anchor="middle">HDI ± what is noise</text>
+</svg>
